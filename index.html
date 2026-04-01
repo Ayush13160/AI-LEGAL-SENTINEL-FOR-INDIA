@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Legal Sentinel — India</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<!-- LANGUAGE MODAL -->
+<div class="lang-modal-overlay" id="langModal">
+  <div class="lang-modal">
+    <h3>🌐 Select Language / भाषा चुनें</h3>
+    <div class="lang-modal-grid">
+      <div class="lang-modal-item selected" onclick="setLang('en', this)"><span class="flag">🇬🇧</span><div><div class="lname">English</div><div class="lnative">English</div></div></div>
+      <div class="lang-modal-item" onclick="setLang('hi', this)"><span class="flag">🇮🇳</span><div><div class="lname">Hindi</div><div class="lnative">हिन्दी</div></div></div>
+      <div class="lang-modal-item" onclick="setLang('ta', this)"><span class="flag">🇮🇳</span><div><div class="lname">Tamil</div><div class="lnative">தமிழ்</div></div></div>
+      <div class="lang-modal-item" onclick="setLang('te', this)"><span class="flag">🇮🇳</span><div><div class="lname">Telugu</div><div class="lnative">తెలుగు</div></div></div>
+      <div class="lang-modal-item" onclick="setLang('mr', this)"><span class="flag">🇮🇳</span><div><div class="lname">Marathi</div><div class="lnative">मराठी</div></div></div>
+      <div class="lang-modal-item" onclick="setLang('bn', this)"><span class="flag">🇮🇳</span><div><div class="lname">Bengali</div><div class="lnative">বাংলা</div></div></div>
+      <div class="lang-modal-item" onclick="setLang('gu', this)"><span class="flag">🇮🇳</span><div><div class="lname">Gujarati</div><div class="lnative">ગુજરાતી</div></div></div>
+      <div class="lang-modal-item" onclick="setLang('kn', this)"><span class="flag">🇮🇳</span><div><div class="lname">Kannada</div><div class="lnative">ಕನ್ನಡ</div></div></div>
+    </div>
+    <button class="lang-modal-close" onclick="closeLangModal()">✓ Apply Language</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><div class="shield-icon">⚖️</div>AI Legal Sentinel</div>
+  <ul class="nav-links">
+    <li><a onclick="scrollTo('features')">Features</a></li>
+    <li><a onclick="scrollTo('demo')">Analyze</a></li>
+    <li><a onclick="scrollTo('rules')">Rule Engine</a></li>
+    <li><a onclick="scrollTo('chatbot')">Chatbot</a></li>
+    <li><a onclick="scrollTo('languages')">Languages</a></li>
+  </ul>
+  <div class="lang-selector" onclick="openLangModal()">
+    <span class="lang-flag" id="navFlag">🇮🇳</span>
+    <span id="navLangName">EN</span>
+    <span style="opacity:0.5;font-size:10px;">▼</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> AI-Powered Contract Intelligence for India</div>
+    <h1>Protect Your Rights.<br><span class="accent">Before You Sign.</span></h1>
+    <p class="hero-sub">Upload any freelance or business contract. Our AI analyzes risk, detects dangerous clauses, summarizes in your language, and tells you whether to sign — in seconds.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="scrollTo('demo')">⚡ Analyze a Contract</button>
+      <button class="btn-outline" onclick="scrollTo('chatbot')">💬 Ask Legal Questions</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="risk-card">
+      <div class="risk-card-header">
+        <div><div class="risk-title">Contract Analysis</div><div class="risk-doc-name">Freelancer_Agreement_2025.pdf</div></div>
+        <div class="risk-badge">HIGH RISK</div>
+      </div>
+      <div class="risk-score-wrap">
+        <div class="risk-score-circle"><span class="risk-score-num">72</span></div>
+        <div class="risk-breakdown">
+          <div class="risk-bar-row"><span class="risk-bar-label" style="font-size:0.7rem;color:var(--ash);">IP Rights</span><div class="risk-bar-track"><div class="risk-bar-fill" style="width:88%;background:#D94040;"></div></div></div>
+          <div class="risk-bar-row"><span class="risk-bar-label" style="font-size:0.7rem;color:var(--ash);">Payment</span><div class="risk-bar-track"><div class="risk-bar-fill" style="width:62%;background:#D97820;"></div></div></div>
+          <div class="risk-bar-row"><span class="risk-bar-label" style="font-size:0.7rem;color:var(--ash);">Termination</span><div class="risk-bar-track"><div class="risk-bar-fill" style="width:75%;background:#D94040;"></div></div></div>
+          <div class="risk-bar-row"><span class="risk-bar-label" style="font-size:0.7rem;color:var(--ash);">Non-Compete</span><div class="risk-bar-track"><div class="risk-bar-fill" style="width:40%;background:#2A8A5A;"></div></div></div>
+        </div>
+      </div>
+      <div class="risk-clauses">
+        <div class="risk-clause-item"><span class="clause-dot" style="background:#D94040;"></span><span style="font-size:0.78rem;color:var(--ash-light);">Client retains all IP in perpetuity</span></div>
+        <div class="risk-clause-item"><span class="clause-dot" style="background:#D97820;"></span><span style="font-size:0.78rem;color:var(--ash-light);">Payment within 90 days — unusual</span></div>
+        <div class="risk-clause-item"><span class="clause-dot" style="background:#D94040;"></span><span style="font-size:0.78rem;color:var(--ash-light);">Immediate termination, no notice</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-label">What It Does</div>
+  <h2>Six Powerful Tools.<br>One Platform.</h2>
+  <p class="section-sub">Built specifically for Indian freelancers, consultants, and small businesses navigating contract law.</p>
+  <div class="features-grid reveal">
+    <div class="feature-card"><div class="feature-icon" style="background:rgba(217,64,64,0.12);">🎯</div><h3>Risk Score Engine</h3><p>Generates a 0–100 risk score for every contract by analyzing payment terms, IP rights, termination clauses, liability caps, and jurisdiction risks.</p><span class="feature-tag">Core</span></div>
+    <div class="feature-card"><div class="feature-icon" style="background:rgba(42,106,217,0.12);">🔍</div><h3>Clause Detection</h3><p>Automatically identifies and explains over 40 clause types — non-competes, indemnity, force majeure, penalty clauses, and more — with severity ratings.</p><span class="feature-tag">AI Powered</span></div>
+    <div class="feature-card"><div class="feature-icon" style="background:rgba(200,160,74,0.15);">⚙️</div><h3>Rule Engine</h3><p>Customize detection rules specific to your industry, state laws, or company policy. Set thresholds and auto-flag contracts.</p><span class="feature-tag">Configurable</span></div>
+    <div class="feature-card"><div class="feature-icon" style="background:rgba(42,138,90,0.12);">📋</div><h3>Smart Summary</h3><p>Plain-language summary — what you gain, what you give up, and the overall recommendation to accept, negotiate, or reject.</p><span class="feature-tag">AI Powered</span></div>
+    <div class="feature-card"><div class="feature-icon" style="background:rgba(170,80,220,0.12);">💬</div><h3>Legal Chatbot</h3><p>Ask questions about freelancer contract law in India by typing or speaking. Supports the Indian Contract Act 1872, IT Act, and GST.</p><span class="feature-tag">Voice + Text</span></div>
+    <div class="feature-card"><div class="feature-icon" style="background:rgba(42,106,217,0.12);">🔊</div><h3>Text-to-Speech</h3><p>Listen to clause explanations and contract summaries in 8+ Indian languages.</p><span class="feature-tag">Multilingual</span></div>
+  </div>
+</section>
+
+<!-- ANALYZE / DEMO -->
+<section id="demo">
+  <div class="section-label">Contract Analyzer</div>
+  <h2>Upload. Analyze. Decide.</h2>
+  <p class="section-sub">Drop your contract and get a full risk report powered by AI.</p>
+  <div class="demo-layout reveal">
+    <div>
+      <div class="upload-zone" id="uploadZone">
+        <div class="upload-icon">📄</div>
+        <h3>Drop your contract here</h3>
+        <p>or click to browse files</p>
+        <div class="upload-formats"><span class="format-tag">.pdf</span><span class="format-tag">.docx</span><span class="format-tag">.txt</span></div>
+      </div>
+      <div style="margin-top:1.5rem;">
+        <div style="font-size:0.8rem;color:var(--ash);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.06em;font-weight:600;">Analysis Options</div>
+        <div id="analysisOptions" style="display:flex;flex-direction:column;gap:8px;">
+          <label style="display:flex;align-items:center;gap:10px;font-size:0.85rem;cursor:pointer;"><input type="checkbox" checked style="accent-color:var(--gold);width:16px;height:16px;">Detect all clause types</label>
+          <label style="display:flex;align-items:center;gap:10px;font-size:0.85rem;cursor:pointer;"><input type="checkbox" checked style="accent-color:var(--gold);width:16px;height:16px;">Generate risk score</label>
+          <label style="display:flex;align-items:center;gap:10px;font-size:0.85rem;cursor:pointer;"><input type="checkbox" checked style="accent-color:var(--gold);width:16px;height:16px;">Plain-language summary</label>
+          <label style="display:flex;align-items:center;gap:10px;font-size:0.85rem;cursor:pointer;"><input type="checkbox" style="accent-color:var(--gold);width:16px;height:16px;">Apply custom rule engine</label>
+        </div>
+        <div style="margin-top:1.25rem;">
+          <div style="font-size:0.78rem;color:var(--ash);margin-bottom:6px;">Output Language</div>
+          <select id="outputLang" style="width:100%;background:var(--ink-3);border:1px solid rgba(255,255,255,0.1);color:var(--paper);padding:10px 14px;border-radius:var(--radius);font-size:0.85rem;font-family:'DM Sans',sans-serif;outline:none;">
+            <option value="en">English</option><option value="hi">हिन्दी — Hindi</option><option value="ta">தமிழ் — Tamil</option><option value="te">తెలుగు — Telugu</option><option value="mr">मराठी — Marathi</option><option value="bn">বাংলা — Bengali</option>
+          </select>
+        </div>
+        <button class="btn-primary" id="analyzeBtn" style="width:100%;margin-top:1.25rem;justify-content:center;">⚡ Analyze Contract</button>
+      </div>
+    </div>
+    <!-- Results Panel -->
+    <div class="results-panel">
+      <div class="results-tabs">
+        <div class="results-tab active" onclick="switchTab('risk', this)">Risk Score</div>
+        <div class="results-tab" onclick="switchTab('clauses', this)">Clauses</div>
+        <div class="results-tab" onclick="switchTab('summary', this)">Summary</div>
+      </div>
+      <div class="results-body">
+        <!-- Risk Score Tab -->
+        <div class="tab-panel active" id="tab-risk">
+          <div class="score-gauge-wrap">
+            <div class="score-gauge-label">Overall Risk Score</div>
+            <div class="score-gauge-number" id="riskNumber">—</div>
+            <div class="score-gauge-sublabel" id="riskSublabel">Upload a contract to begin</div>
+          </div>
+          <div class="meter-bar"><div class="meter-fill" id="meterFill" style="width:0%;"></div></div>
+          <div class="verdict-box" id="verdictBox" style="display:none;">
+            <div class="verdict-title" id="verdictTitle"></div>
+            <div class="verdict-text" id="verdictText"></div>
+          </div>
+          <div id="riskBars" style="margin-bottom:1rem;"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="background:var(--ink-3);border-radius:var(--radius);padding:1rem;text-align:center;"><div style="font-size:1.8rem;font-weight:700;color:#FF6B6B;font-family:'JetBrains Mono',monospace;" id="highCount">—</div><div style="font-size:0.72rem;color:var(--ash);margin-top:4px;">High Risk Clauses</div></div>
+            <div style="background:var(--ink-3);border-radius:var(--radius);padding:1rem;text-align:center;"><div style="font-size:1.8rem;font-weight:700;color:#FFB266;font-family:'JetBrains Mono',monospace;" id="medCount">—</div><div style="font-size:0.72rem;color:var(--ash);margin-top:4px;">Medium Risk Clauses</div></div>
+            <div style="background:var(--ink-3);border-radius:var(--radius);padding:1rem;text-align:center;"><div style="font-size:1.8rem;font-weight:700;color:#5DC98A;font-family:'JetBrains Mono',monospace;" id="lowCount">—</div><div style="font-size:0.72rem;color:var(--ash);margin-top:4px;">Standard Clauses</div></div>
+            <div style="background:var(--ink-3);border-radius:var(--radius);padding:1rem;text-align:center;"><div style="font-size:1.8rem;font-weight:700;color:#79A8F0;font-family:'JetBrains Mono',monospace;" id="totalCount">—</div><div style="font-size:0.72rem;color:var(--ash);margin-top:4px;">Total Clauses</div></div>
+          </div>
+        </div>
+        <!-- Clauses Tab -->
+        <div class="tab-panel" id="tab-clauses">
+          <div class="clause-list" id="clausesList"><p style="color:var(--ash);text-align:center;padding:2rem;">Upload and analyze a contract to see detected clauses.</p></div>
+        </div>
+        <!-- Summary Tab -->
+        <div class="tab-panel" id="tab-summary">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+            <div style="font-size:0.9rem;font-weight:600;">Contract Summary</div>
+            <button class="speak-btn" style="font-size:0.78rem;" onclick="speakSummary()">🔊 Read Aloud</button>
+          </div>
+          <div id="summaryContent" style="font-size:0.85rem;color:var(--ash-light);line-height:1.8;"><p>Upload and analyze a contract to see the summary.</p></div>
+          <div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,0.06);">
+            <div style="font-size:0.78rem;color:var(--ash);margin-bottom:8px;">Summary Language</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="quick-q" onclick="translateSummary('en')">🇬🇧 English</button>
+              <button class="quick-q" onclick="translateSummary('hi')">🇮🇳 हिन्दी</button>
+              <button class="quick-q" onclick="translateSummary('ta')">🇮🇳 தமிழ்</button>
+              <button class="quick-q" onclick="translateSummary('te')">🇮🇳 తెలుగు</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RULE ENGINE -->
+<section id="rules">
+  <div class="section-label">Rule Engine</div>
+  <h2>Your Rules. Your Standards.</h2>
+  <p class="section-sub">Create custom detection rules tailored to your state laws, industry norms, or personal risk tolerance.</p>
+  <div class="rules-grid reveal">
+    <div class="rules-builder">
+      <div class="rules-builder-header"><span class="rules-builder-title">Active Rules</span><button class="btn-outline" style="padding:6px 14px;font-size:0.78rem;" onclick="addRule()">+ Add Rule</button></div>
+      <div id="rulesList">
+        <div class="rule-row"><div class="rule-condition">IF <span class="keyword">payment_days</span> <span class="operator">&gt;</span> <span class="value">45</span></div><span class="rule-action act-flag">FLAG</span><button class="rule-toggle"></button></div>
+        <div class="rule-row"><div class="rule-condition">IF <span class="keyword">ip_assignment</span> <span class="operator">==</span> <span class="value">"perpetual"</span></div><span class="rule-action act-flag">FLAG</span><button class="rule-toggle"></button></div>
+        <div class="rule-row"><div class="rule-condition">IF <span class="keyword">non_compete_months</span> <span class="operator">&gt;</span> <span class="value">12</span></div><span class="rule-action act-warn">WARN</span><button class="rule-toggle"></button></div>
+        <div class="rule-row"><div class="rule-condition">IF <span class="keyword">jurisdiction</span> <span class="operator">!=</span> <span class="value">"India"</span></div><span class="rule-action act-warn">WARN</span><button class="rule-toggle"></button></div>
+        <div class="rule-row"><div class="rule-condition">IF <span class="keyword">liability_cap</span> <span class="operator">==</span> <span class="value">null</span></div><span class="rule-action act-flag">FLAG</span><button class="rule-toggle"></button></div>
+        <div class="rule-row"><div class="rule-condition">IF <span class="keyword">termination_notice_days</span> <span class="operator">&lt;</span> <span class="value">14</span></div><span class="rule-action act-warn">WARN</span><button class="rule-toggle"></button></div>
+      </div>
+    </div>
+    <div class="rules-preview">
+      <div class="rule-preview-card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:0.75rem;"><span style="font-size:1.2rem;">⚖️</span><h4>Indian Contract Act 1872 Presets</h4></div><p>Automatically apply rules based on Indian Contract Act standards.</p><button class="btn-outline" style="margin-top:1rem;padding:8px 16px;font-size:0.8rem;" onclick="loadPreset('ica')">Load Preset</button></div>
+      <div class="rule-preview-card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:0.75rem;"><span style="font-size:1.2rem;">💻</span><h4>IT / Freelance Specific Rules</h4></div><p>Pre-configured rules for tech freelancers covering source code ownership, SLA penalties, data privacy.</p><button class="btn-outline" style="margin-top:1rem;padding:8px 16px;font-size:0.8rem;" onclick="loadPreset('it')">Load Preset</button></div>
+      <div class="rule-preview-card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:0.75rem;"><span style="font-size:1.2rem;">🏛️</span><h4>State-Specific Rules</h4></div><p>Select your state for jurisdiction-specific labor laws and compliance mandates.</p>
+        <select style="width:100%;margin-top:1rem;background:var(--ink);border:1px solid rgba(255,255,255,0.1);color:var(--paper);padding:8px 14px;border-radius:var(--radius);font-size:0.82rem;font-family:'DM Sans',sans-serif;outline:none;">
+          <option>Maharashtra</option><option>Karnataka</option><option>Tamil Nadu</option><option>Delhi</option><option>Telangana</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHATBOT -->
+<section id="chatbot">
+  <div class="section-label">Legal Assistant</div>
+  <h2>Ask Anything About<br>Freelance Law.</h2>
+  <p class="section-sub">Type or speak your question. Our AI knows Indian freelancer contract law, GST, IP rights, and dispute resolution.</p>
+  <div class="chat-layout reveal">
+    <div class="chat-window">
+      <div class="chat-header">
+        <div class="chat-avatar">⚖️</div>
+        <div><div style="font-size:0.9rem;font-weight:600;">Sentinel Legal AI</div><div class="chat-status">● Online — Indian Contract Law Expert</div></div>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg bot"><div class="msg-bubble">नमस्ते! I'm your AI legal assistant specialized in Indian freelancer and contract law. Ask me anything — type your question or tap the microphone to speak. 🎙️</div><span class="msg-time">Now</span></div>
+      </div>
+      <div class="chat-input-wrap">
+        <div class="chat-quick-wrap">
+          <button class="quick-q" onclick="askQuestion('What is the standard payment period for freelancers in India?')">Payment periods</button>
+          <button class="quick-q" onclick="askQuestion('Can a client own my code completely?')">IP ownership</button>
+          <button class="quick-q" onclick="askQuestion('Is a non-compete valid in India?')">Non-compete validity</button>
+        </div>
+        <div class="chat-input-row">
+          <textarea class="chat-input" id="chatInput" placeholder="Ask about Indian freelancer contract law..." rows="1"></textarea>
+          <button class="chat-voice-btn" id="voiceBtn" onclick="toggleVoice()" title="Voice input">🎙️</button>
+          <button class="chat-send-btn" onclick="sendChat()">➤</button>
+        </div>
+      </div>
+    </div>
+    <div class="chat-info-panel">
+      <div class="info-card"><div class="info-card-header"><div class="info-card-icon">📚</div><h4>Laws I Know</h4></div><p>Trained on key Indian statutes relevant to freelancers.</p><div class="law-tags"><span class="law-tag">Indian Contract Act 1872</span><span class="law-tag">IT Act 2000</span><span class="law-tag">GST Regulations</span><span class="law-tag">Copyright Act 1957</span><span class="law-tag">Arbitration Act 1996</span><span class="law-tag">MSME Act 2006</span></div></div>
+      <div class="info-card"><div class="info-card-header"><div class="info-card-icon">🎙️</div><h4>Voice Input</h4></div><p>Click the microphone to speak. Supports Hindi, English, Tamil, Telugu, Kannada, and Marathi.</p></div>
+      <div class="info-card"><div class="info-card-header"><div class="info-card-icon">🌐</div><h4>Multilingual Answers</h4></div><p>All answers can be heard aloud in your preferred language. Click 🔊 on any response.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MULTILINGUAL -->
+<section id="languages">
+  <div class="section-label">Languages</div>
+  <h2>Your Language.<br>Your Rights.</h2>
+  <p class="section-sub">AI Legal Sentinel speaks India. Access every feature in 8 Indian languages.</p>
+  <div class="lang-grid reveal">
+    <div class="lang-card active" onclick="selectLangCard(this,'en')"><div class="lang-flag-big">🇬🇧</div><div class="lang-name">English</div><div class="lang-native">English</div></div>
+    <div class="lang-card" onclick="selectLangCard(this,'hi')"><div class="lang-flag-big">🇮🇳</div><div class="lang-name">Hindi</div><div class="lang-native">हिन्दी</div></div>
+    <div class="lang-card" onclick="selectLangCard(this,'ta')"><div class="lang-flag-big">🇮🇳</div><div class="lang-name">Tamil</div><div class="lang-native">தமிழ்</div></div>
+    <div class="lang-card" onclick="selectLangCard(this,'te')"><div class="lang-flag-big">🇮🇳</div><div class="lang-name">Telugu</div><div class="lang-native">తెలుగు</div></div>
+    <div class="lang-card" onclick="selectLangCard(this,'mr')"><div class="lang-flag-big">🇮🇳</div><div class="lang-name">Marathi</div><div class="lang-native">मराठी</div></div>
+    <div class="lang-card" onclick="selectLangCard(this,'bn')"><div class="lang-flag-big">🇮🇳</div><div class="lang-name">Bengali</div><div class="lang-native">বাংলা</div></div>
+    <div class="lang-card" onclick="selectLangCard(this,'gu')"><div class="lang-flag-big">🇮🇳</div><div class="lang-name">Gujarati</div><div class="lang-native">ગુજરાતી</div></div>
+    <div class="lang-card" onclick="selectLangCard(this,'kn')"><div class="lang-flag-big">🇮🇳</div><div class="lang-name">Kannada</div><div class="lang-native">ಕನ್ನಡ</div></div>
+  </div>
+  <div class="tts-demo reveal">
+    <div class="tts-header"><div class="tts-title">🔊 Text-to-Speech Preview</div><span style="font-size:0.78rem;color:var(--ash);">Clause explanations read aloud</span></div>
+    <div class="tts-player">
+      <button class="tts-play-btn" id="ttsPlayBtn" onclick="toggleTTS()">▶</button>
+      <div class="tts-wave" id="ttsWave"></div>
+      <span class="tts-time" id="ttsTimeDisplay">0:00</span>
+    </div>
+    <div class="tts-text" id="ttsPreviewText">"The intellectual property clause in Section 4.2 transfers ownership of all work to the client permanently. Under the Indian Copyright Act 1957, you retain moral rights even if economic rights are assigned."</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">⚖️ AI Legal Sentinel</div>
+  <div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Contact</a><a href="#">About</a></div>
+  <div class="footer-copy">© 2025 AI Legal Sentinel India. Not a substitute for legal advice.</div>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
